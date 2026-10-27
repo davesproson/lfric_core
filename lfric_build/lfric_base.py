@@ -58,7 +58,9 @@ class LFRicBase(FabBase):
         self._all_precisions = [("precision_other", "64"),
                                 ("R_SOLVER_PRECISION", "32"),
                                 ("R_TRAN_PRECISION", "64"),
-                                ("R_BL_PRECISION", "64")]
+                                ("R_BL_PRECISION", "64"),
+                                ("R_RAD_PRECISION", "64"),
+                                ]
 
         super().__init__(name)
 

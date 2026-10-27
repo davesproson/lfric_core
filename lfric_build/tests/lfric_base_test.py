@@ -328,7 +328,8 @@ def test_preprocessor_flags(monkeypatch, no_xios, mpi) -> None:
         '-DRDEF_PRECISION=64',
         '-DR_SOLVER_PRECISION=32',
         '-DR_TRAN_PRECISION=64',
-        '-DR_BL_PRECISION=64'
+        '-DR_BL_PRECISION=64',
+        '-DR_RAD_PRECISION=64',
     ]
     if not no_xios:
         expected_flags.append("-DUSE_XIOS")

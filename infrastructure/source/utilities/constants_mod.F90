@@ -23,7 +23,7 @@ module constants_mod
             i_timestep, i_um, i_ncdf,                                    &
             l_def, l_native,                                             &
             r_def, r_double, r_ncdf, r_native, r_second, r_single, r_um, &
-            r_solver, r_tran, r_bl,                                      &
+            r_solver, r_tran, r_bl, r_rad,                               &
             CMDI, UNSET_KEY, EMDI, IMDI, RMDI,                           &
             real_type, r_solver_real_type, r_tran_real_type,             &
             integer_type, logical_type,                                  &
@@ -67,6 +67,19 @@ module constants_mod
   integer,      parameter :: r_solver = real64
   character(3), parameter :: PRECISION_R_SOLVER = '64'
 #endif
+
+   ! Default real kind for r_solver.
+#if (R_RAD_PRECISION == 32)
+   integer,      parameter :: r_rad = real32
+   character(3), parameter :: PRECISION_R_RAD = '32'
+#elif (R_RAD_PRECISION == 128)
+   integer,      parameter :: r_rad = real128
+   character(3), parameter :: PRECISION_R_RAD = '128'
+#else
+   integer,      parameter :: r_rad = real64
+   character(3), parameter :: PRECISION_R_RAD = '64'
+#endif
+
 
   ! Default real kind for r_tran.
 #if (R_TRAN_PRECISION == 32)
